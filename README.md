@@ -1,4 +1,3 @@
-# agrotrack.apple-guncel
 # AgroTrack Apple
 
 Starking elmasının normal soğuk hava deposunda hasattan depolamaya, nakliyeye ve teslimata kadar izlenmesi için Python/Streamlit prototipi.
@@ -76,4 +75,3 @@ Prototipte, her parti için zaman serisi ve kalite ölçümleri bir araya getiri
 Aynı partinin ölçümleri eğitim ve test kümelerine bölünmemelidir. Test ayrımı parti bazında yapılır; aksi halde veri sızıntısı ve olduğundan iyi performans riski vardır.
 
 Bu ilk prototipte, yeterli sayıda bağımsız parti/olay yoksa model tahmini kapalı kalır. Çapraz doğrulama parti grupları üzerinden yapılır; raporda hem kontrol noktası bazlı MAE hem de her partiye eşit ağırlık veren MAE gösterilir. Bu metrikler yine de küçük veri kümelerinde belirsizdir ve bağımsız sezon/tesis doğrulamasının yerini tutmaz.
-
