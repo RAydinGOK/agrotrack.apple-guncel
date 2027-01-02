@@ -1,35 +1,40 @@
-# AgroTrack Apple
+# 🍎 AgroTrack Apple
 
-Starking elmasının normal soğuk hava deposunda hasattan depolamaya, nakliyeye ve teslimata kadar izlenmesi için Python/Streamlit prototipi.
+![AgroTrack Apple](docs/agrotrack-kapak.png)
 
-## Özellikler
-- SQLite ile parti, çevresel ölçüm ve kalite değerlendirmesi kaydı
-- Sıcaklık, bağıl nem ve zaman geçmişi
-- Hasat sonrası geçen süre ve veri bütünlüğü kontrolleri
-- Deneysel raf ömrü modeli: ürün/parti ölçümleri ile kalite sınırına ulaşma zamanını ilişkilendirir
-- Kalibrasyon verisi yoksa tahmini kalan raf ömrü üretmez; bunun yerine veri eksikliğini bildirir
-- CSV dışa aktarma
+**Starking elmasını hasattan teslimata izleyin: sıcaklık, nem ve kalite kayıtları.**
 
-## Kurulum
-Python 3.10+ önerilir.
+*Postharvest tracking and experimental shelf-life research tool for Starking apples (Python, Streamlit, SQLite). The interface is in Turkish.*
+
+## Hızlı başlangıç
 
 ```bash
-python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
 pip install -r requirements.txt
+python ornek_veri.py   # isteğe bağlı: uydurma örnek veri (yalnız boş veritabanında)
 streamlit run app.py
 ```
 
-Tarayıcıda Streamlit adresi açılır.
+## Neler yapar?
+- Parti, sıcaklık/nem ve kalite kaydı; CSV ile toplu yükleme ve dışa aktarma
+- Sertlik, ağırlık, SÇKM, nişasta indeksi, Streif indeksi, renk ve çürüme takibi
+- Partinin çürüme eğiliminden tahmini eşik tarihi
+- En az 8 uygun partiyle deneysel makine öğrenmesi modeli
+- Yanlış kayıtları silme
 
-## İlk kullanım
-1. **Parti oluştur** bölümünde Starking elma partisi ve hasat bilgilerini kaydedin.
-2. **Ölçüm ekle** bölümünde sensörden veya manuel olarak sıcaklık/nem/zaman kaydı girin.
-3. **Kalite değerlendirmesi** bölümünde aynı partiye ait ağırlık, sertlik, renk ve çürüme gözlemlerini düzenli aralıklarla girin.
-4. **Raf ömrü analizi** bölümünde kalite sınırına ulaşma kriterini tanımlayın ve yeterli deney verisi oluştuğunda kalibrasyon yapın.
+Geri bildirim ve hata bildirimi için **Issues** bölümünü kullanabilirsiniz.
+
+## Gelişmiş elma olgunluk ölçümleri
+
+Kalite kontrol ekranında aşağıdaki ölçümler kaydedilebilir:
+- Meyve eti sertliği (kg/cm² veya N; veritabanında kg/cm² olarak normalize edilir)
+- Suda çözünebilir kuru madde (SÇKM, °Brix)
+- Nişasta indeksi ve kullanılan iyot/nişasta skalasının açıklaması
+- Hesaplanan Streif olgunluk indeksi
+- Renk skoru (1–5) ve çürüme oranı (%)
+
+Streif hesabı: `sertlik (kg/cm²) / [SÇKM (°Brix) × nişasta indeksi]`. Nişasta indeksi aynı ölçüm skalası ve yönüyle kullanılmalıdır. Farklı skalalardan gelen değerler doğrudan karşılaştırılamaz. Uygulama evrensel bir hasat eşiği dayatmaz; eşikler çeşit/klon, bölge, sezon ve ölçüm protokolüyle doğrulanmalıdır.
+
+Eski SQLite veritabanları uygulama açılışında yeni kalite alanları için geriye uyumlu biçimde güncellenir.
 
 ## Bilimsel kullanım ve sınırlar
 Bu uygulama bir araştırma prototipidir; gıda güvenliği sertifikası, tüketilebilirlik onayı veya yasal son tüketim tarihi üretmez. Görünüş, koku veya tek bir sıcaklık ölçümü mikrobiyolojik güvenliği kanıtlamaz.
