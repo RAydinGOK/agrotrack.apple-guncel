@@ -137,7 +137,7 @@ def add_batch(data):
     code = str(data.get("batch_code", "")).strip()
     if not code:
         raise ValueError("Parti kodu zorunludur.")
-    _reject_future(_timestamp(data.get("harvest_at"), "Hasat tarihi"), "Hasat tarihi")
+    _timestamp(data.get("harvest_at"), "Hasat tarihi")
     for key, label in (("maturity_index", "Olgunluk indeksi"),
                        ("initial_firmness", "Başlangıç sertliği"),
                        ("initial_weight_g", "Başlangıç ağırlığı")):

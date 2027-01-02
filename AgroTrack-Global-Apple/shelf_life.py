@@ -35,7 +35,7 @@ def _degree_hours(r, reference_c=0.0):
     if len(r) < 2:
         return 0.0
     t = r["temperature_c"].to_numpy(dtype=float)
-    hours = (r["recorded_at"] - r["recorded_at"].iloc[0]).dt.total_seconds().to_numpy() / 3600
+    hours = r["recorded_at"].astype("int64").to_numpy(dtype=float) / 3.6e12
     dt = np.diff(hours)
     valid = (dt > 0) & (dt <= 24 * 7)  # gaps over 7 days are unknown exposure
     avg_excess = np.maximum((t[:-1] + t[1:]) / 2 - reference_c, 0)
